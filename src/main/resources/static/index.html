@@ -817,6 +817,228 @@ text-align:center;padding:12px;color:#171717;transform:rotate(-4deg);position:re
   display: none;
 }
 
+
+
+/* ===== SNACK DISTRICT MOBILE ADAPTATION V1 ===== */
+@media (max-width: 700px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  .nav {
+    width: calc(100% - 32px) !important;
+    min-width: 0 !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    padding: 8px 0 !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    overflow: hidden;
+  }
+
+  .nav .brand {
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: calc(100% - 58px) !important;
+    height: auto !important;
+    flex: 0 1 auto !important;
+    gap: 0 !important;
+  }
+
+  .nav .brand-logo {
+    display: block !important;
+    width: min(58vw, 220px) !important;
+    max-width: 100% !important;
+    max-height: 58px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .nav .brand-tagline,
+  .nav .links,
+  .nav .header-cart {
+    display: none !important;
+  }
+
+  .nav .header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    gap: 0 !important;
+    margin-left: auto !important;
+  }
+
+  .nav .header-cta {
+    width: 43px !important;
+    height: 43px !important;
+    min-width: 43px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    font-size: 0 !important;
+  }
+
+  .nav .header-cta .phone-icon {
+    display: inline-block !important;
+    font-size: 19px !important;
+    line-height: 1 !important;
+  }
+
+  .hero {
+    position: relative !important;
+    width: calc(100% - 36px) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 34px 0 320px !important;
+    overflow: hidden !important;
+  }
+
+  .hero-copy {
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .hero h1 {
+    max-width: 100% !important;
+    margin: 12px 0 22px !important;
+    font-size: clamp(43px, 11.5vw, 58px) !important;
+    line-height: .98 !important;
+    letter-spacing: -2.8px !important;
+    overflow-wrap: normal !important;
+  }
+
+  .hero h1 span {
+    padding-bottom: 15px !important;
+  }
+
+  .hero h1 span:after {
+    height: 6px !important;
+  }
+
+  .hero-copy > p {
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+  }
+
+  .hero-photo {
+    position: absolute !important;
+    top: auto !important;
+    right: -18px !important;
+    bottom: 0 !important;
+    width: calc(100% + 36px) !important;
+    height: 330px !important;
+    opacity: .88 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+
+  .hero-photo > img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 58% center !important;
+  }
+
+  .hero-photo:after {
+    background:
+      linear-gradient(180deg, #101113 0%, #10111380 18%, transparent 58%),
+      linear-gradient(0deg, #101113 0%, transparent 30%) !important;
+  }
+
+  .hero .actions {
+    position: relative !important;
+    z-index: 3 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 12px !important;
+    margin: 24px 0 0 !important;
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 56px !important;
+    padding: 0 16px !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+    white-space: normal !important;
+  }
+
+  .benefits-strip {
+    width: calc(100% - 36px) !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    padding: 14px 0 20px !important;
+    margin: 0 auto !important;
+  }
+
+  .benefits-strip > div {
+    min-width: 0 !important;
+    padding: 13px 8px !important;
+    gap: 9px !important;
+    border: 0 !important;
+  }
+
+  .benefit-icon {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+
+  .benefits-strip b {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Prevent horizontal overflow in the remaining sections */
+  .wrap,
+  section,
+  .container {
+    max-width: 100%;
+  }
+
+  img, video, iframe {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav .brand-logo {
+    width: min(55vw, 195px) !important;
+  }
+
+  .hero h1 {
+    font-size: 43px !important;
+    letter-spacing: -2.5px !important;
+  }
+
+  .hero-copy > p {
+    font-size: 15px !important;
+  }
+}
+
 </style></head>
 <body>
 <div class="top"><div class="wrap">ОПТОВЫЕ ПОСТАВКИ СНЕКОВ · САНКТ-ПЕТЕРБУРГ <span style="float:right">МАГАЗИНЫ · БАРЫ · КАФЕ И БАРЫ</span></div></div>
