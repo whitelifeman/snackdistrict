@@ -1225,6 +1225,150 @@ text-align:center;padding:12px;color:#171717;transform:rotate(-4deg);position:re
   }
 }
 
+
+/* SNACK DISTRICT PREMIUM MOTION V1 */
+
+/* ===== SNACK DISTRICT PREMIUM MOTION V1 ===== */
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: sdHeroReveal .85s cubic-bezier(.2,.75,.25,1) both;
+  }
+  .hero-copy h1 { animation-delay: .08s; }
+  .hero-copy > p { animation-delay: .2s; }
+  .hero-copy .actions { animation-delay: .32s; }
+
+  .hero-photo {
+    will-change: transform;
+    transition: transform .25s ease-out;
+  }
+
+  .hero h1 span:after {
+    transform-origin: left center;
+    animation: sdUnderline .9s .45s cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .product {
+    position: relative;
+    transform: translateY(0) perspective(1000px) rotateX(0) rotateY(0);
+    transform-style: preserve-3d;
+    transition:
+      transform .45s cubic-bezier(.2,.75,.25,1),
+      box-shadow .45s ease,
+      border-color .35s ease;
+    will-change: transform;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .product::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(255,255,255,.10) 45%,
+      rgba(255,116,31,.13) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: opacity .3s ease;
+  }
+
+  .product:hover {
+    transform: translateY(-9px) perspective(1000px)
+      rotateX(var(--sd-rotate-x, 0deg))
+      rotateY(var(--sd-rotate-y, 0deg));
+    box-shadow: 0 22px 55px rgba(0,0,0,.38),
+                0 0 0 1px rgba(255,116,31,.45);
+    border-color: rgba(255,116,31,.65);
+    z-index: 3;
+  }
+
+  .product:hover::after {
+    opacity: 1;
+    animation: sdCardShine .85s ease forwards;
+  }
+
+  .product .art {
+    overflow: hidden;
+  }
+
+  .product .packshot {
+    transition: transform .55s cubic-bezier(.2,.75,.25,1);
+  }
+
+  .product:hover .packshot {
+    transform: scale(1.07) translateY(-3px);
+  }
+
+  .product .add {
+    transition: transform .25s ease, box-shadow .25s ease,
+                background .25s ease;
+  }
+
+  .product .add:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 22px rgba(255,116,31,.35);
+  }
+
+  .btn, .header-cta, .filter {
+    transition: transform .3s ease, box-shadow .3s ease,
+                background .3s ease, border-color .3s ease;
+  }
+
+  .btn:hover, .header-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 28px rgba(255,116,31,.2);
+  }
+
+  .sd-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.25,1);
+  }
+
+  .sd-reveal.sd-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .benefits-strip > div {
+    transition: transform .35s ease, background .35s ease;
+  }
+
+  .benefits-strip > div:hover {
+    transform: translateY(-5px);
+    background: rgba(255,116,31,.045);
+  }
+}
+
+@keyframes sdHeroReveal {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sdUnderline {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes sdCardShine {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 </style></head>
 <body>
 <div class="top"><div class="wrap">ОПТОВЫЕ ПОСТАВКИ СНЕКОВ · САНКТ-ПЕТЕРБУРГ <span style="float:right">МАГАЗИНЫ · БАРЫ · КАФЕ И БАРЫ</span></div></div>
@@ -1313,4 +1457,99 @@ function renderCart(){let total=0;let el=document.querySelector("#items");if(!ca
 document.querySelector("#items").onclick=e=>{let i=e.target.closest("[data-inc]"),d=e.target.closest("[data-dec]");if(i){let id=+i.dataset.inc;cart.set(id,cart.get(id)+1)}if(d){let id=+d.dataset.dec,n=cart.get(id)-1;n?cart.set(id,n):cart.delete(id)}document.querySelector("#count").textContent=[...cart.values()].reduce((a,b)=>a+b,0);renderCart()};
 document.querySelector("#toForm").onclick=()=>{let lines=[...cart].map(([id,q])=>data.find(p=>p[0]===id)[1]+" × "+q+" уп.").join("; ");document.querySelector('[name="comment"]').value="Предварительная заявка: "+lines;hideCart();document.querySelector("#contacts").scrollIntoView({behavior:"smooth"})};
 document.querySelector("#lead").onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));let text="ЗАЯВКА SNACK DISTRICT\n"+Object.entries(f).map(([k,v])=>k+": "+v).join("\n");let blob=new Blob([text],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="snack-district-request.txt";a.click();alert("Демо: заявка сохранена в TXT. Для реального приёма заявок подключим сервер, почту или Telegram.")};
-</script></body></html>
+</script>
+
+<script>
+/* SNACK DISTRICT — premium desktop interactions */
+(() => {
+  const desktop = window.matchMedia("(min-width: 701px)");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!desktop.matches || reduced.matches) return;
+
+  const revealSelector = [
+    ".benefits-strip > div",
+    "#catalog",
+    "#why",
+    "#process",
+    "#partners",
+    "#contacts"
+  ].join(",");
+
+  let revealObserver;
+
+  if ("IntersectionObserver" in window) {
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("sd-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+    const observeReveal = root => {
+      root.querySelectorAll(revealSelector).forEach(el => {
+        if (!el.classList.contains("sd-reveal")) {
+          el.classList.add("sd-reveal");
+          revealObserver.observe(el);
+        }
+      });
+    };
+    observeReveal(document);
+
+    const products = document.querySelector("#products");
+    if (products) {
+      const observeProducts = () => {
+        products.querySelectorAll(".product").forEach(card => {
+          if (!card.classList.contains("sd-reveal")) {
+            card.classList.add("sd-reveal");
+            revealObserver.observe(card);
+          }
+        });
+      };
+      observeProducts();
+      new MutationObserver(observeProducts).observe(products, {
+        childList: true
+      });
+    }
+  }
+
+  const hero = document.querySelector(".hero");
+  const photo = document.querySelector(".hero-photo");
+  if (hero && photo) {
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      photo.style.transform =
+        `translate3d(${x * -9}px, ${y * -7}px, 0) scale(1.025)`;
+    });
+    hero.addEventListener("pointerleave", () => {
+      photo.style.transform = "";
+    });
+  }
+
+  const products = document.querySelector("#products");
+  if (products) {
+    products.addEventListener("pointermove", event => {
+      const card = event.target.closest(".product");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.setProperty("--sd-rotate-y", `${x * 3}deg`);
+      card.style.setProperty("--sd-rotate-x", `${y * -3}deg`);
+    });
+
+    products.addEventListener("pointerout", event => {
+      const card = event.target.closest(".product");
+      if (card && !card.contains(event.relatedTarget)) {
+        card.style.removeProperty("--sd-rotate-x");
+        card.style.removeProperty("--sd-rotate-y");
+      }
+    });
+  }
+})();
+</script>
+
+</body></html>
