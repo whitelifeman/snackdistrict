@@ -1369,6 +1369,102 @@ text-align:center;padding:12px;color:#171717;transform:rotate(-4deg);position:re
   }
 }
 
+
+/* SNACK DISTRICT PREMIUM INTERACTION V2 */
+
+/* Появление карточек при смене категории */
+#products .product {
+  animation: sd-product-in .48s cubic-bezier(.2,.75,.25,1) both;
+}
+
+#products .product:nth-child(2) { animation-delay: .035s; }
+#products .product:nth-child(3) { animation-delay: .07s; }
+#products .product:nth-child(4) { animation-delay: .105s; }
+#products .product:nth-child(5) { animation-delay: .14s; }
+#products .product:nth-child(6) { animation-delay: .175s; }
+#products .product:nth-child(7) { animation-delay: .21s; }
+#products .product:nth-child(8) { animation-delay: .245s; }
+
+@keyframes sd-product-in {
+  from { opacity: 0; transform: translateY(17px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Плавное открытие и закрытие корзины */
+.cart {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: rgba(0,0,0,0);
+  transition:
+    opacity .32s ease,
+    background .32s ease,
+    visibility .32s ease;
+}
+
+.cart.show {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  background: rgba(0,0,0,.68);
+}
+
+.cart .panel {
+  transform: translateX(38px);
+  transition: transform .42s cubic-bezier(.2,.8,.2,1);
+  will-change: transform;
+}
+
+.cart.show .panel {
+  transform: translateX(0);
+}
+
+/* Подчёркивание ссылок навигации */
+.links a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .28s cubic-bezier(.2,.75,.25,1);
+}
+
+.links a:hover,
+.links a.sd-nav-active {
+  color: #fff;
+}
+
+.links a:hover::after,
+.links a.sd-nav-active::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #products .product {
+    animation: none !important;
+  }
+  .cart,
+  .cart .panel,
+  .links a,
+  .links a::after {
+    transition: none !important;
+  }
+}
+
 </style></head>
 <body>
 <div class="top"><div class="wrap">ОПТОВЫЕ ПОСТАВКИ СНЕКОВ · САНКТ-ПЕТЕРБУРГ <span style="float:right">МАГАЗИНЫ · БАРЫ · КАФЕ И БАРЫ</span></div></div>
@@ -1447,7 +1543,7 @@ const data=[
 [21,"Фисташки","nuts","Орехи","Фасовка уточняется",0,"",""]
 
 const cart=new Map(),fmt=n=>new Intl.NumberFormat("ru-RU").format(n)+" ₽";
-function render(cat="all"){document.querySelector("#products").innerHTML=data.filter(p=>cat==="all"||p[2]===cat).map(p=>`<article class="product"><div class="art art-${p[2]}"><div class="packshot"><small>SNACK DISTRICT</small><strong>${p[3]}</strong><span>${p[1]}</span></div>${p[7]?`<span class="tag">${p[7]}</span>`:""}</div><div class="body"><div class="cat">${p[3]}</div><h3>${p[1]}</h3><div class="weight">${p[4]} · Фасовка для оптового заказа</div><div class="bottom"><button class="add" data-add="${p[0]}">+</button></div></div></article>`).join("")}
+function render(cat="all"){document.querySelector("#products").innerHTML=data.filter(p=>cat==="all"||p[2]===cat).map(p=>`<article class="product sd-product-enter"><div class="art art-${p[2]}"><div class="packshot"><small>SNACK DISTRICT</small><strong>${p[3]}</strong><span>${p[1]}</span></div>${p[7]?`<span class="tag">${p[7]}</span>`:""}</div><div class="body"><div class="cat">${p[3]}</div><h3>${p[1]}</h3><div class="weight">${p[4]} · Фасовка для оптового заказа</div><div class="bottom"><button class="add" data-add="${p[0]}">+</button></div></div></article>`).join("")}
 render();
 document.querySelector("#filters").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.cat)};
 function showCart(){document.querySelector("#cart").classList.add("show");renderCart()}function hideCart(){document.querySelector("#cart").classList.remove("show")}
@@ -1549,6 +1645,50 @@ document.querySelector("#lead").onsubmit=e=>{e.preventDefault();let f=Object.fro
       }
     });
   }
+})();
+</script>
+
+
+<script>
+/* SNACK DISTRICT PREMIUM INTERACTION V2 */
+(() => {
+  const links = [...document.querySelectorAll('.links a[href^="#"]')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+
+  const sections = links
+    .map(link => ({
+      link,
+      section: document.querySelector(link.getAttribute('href'))
+    }))
+    .filter(item => item.section);
+
+  if (!sections.length) return;
+
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+    if (!visible.length) return;
+
+    const current = sections.find(item => item.section === visible[0].target);
+    if (!current) return;
+
+    links.forEach(link => {
+      const active = link === current.link;
+      link.classList.toggle('sd-nav-active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }, {
+    rootMargin: '-18% 0px -62% 0px',
+    threshold: [0, .1, .25, .5]
+  });
+
+  sections.forEach(item => observer.observe(item.section));
 })();
 </script>
 
