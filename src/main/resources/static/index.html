@@ -1465,6 +1465,566 @@ text-align:center;padding:12px;color:#171717;transform:rotate(-4deg);position:re
   }
 }
 
+
+/* SNACK DISTRICT RESPONSIVE NAV V3 */
+
+/* Закреплённая шапка на всех устройствах */
+header.nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: rgba(16,17,19,.94) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.10) !important;
+}
+
+/* SVG вместо текстового символа телефона */
+.nav .phone-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.nav .phone-icon svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
+/* Навигация на компьютере */
+@media (min-width: 701px) {
+  .nav .links {
+    display: flex !important;
+  }
+}
+
+/* Компактная двухрядная шапка на телефоне */
+@media (max-width: 700px) {
+  header.nav {
+    position: sticky !important;
+    top: 0 !important;
+    width: calc(100% - 24px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 8px 0 9px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 7px 8px !important;
+    overflow: visible !important;
+  }
+
+  .nav .brand {
+    order: 1 !important;
+    flex: 0 1 auto !important;
+    max-width: calc(100% - 60px) !important;
+    min-width: 0 !important;
+  }
+
+  .nav .brand-logo {
+    width: min(55vw, 205px) !important;
+    max-width: 100% !important;
+    max-height: 53px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .nav .brand-tagline {
+    display: none !important;
+  }
+
+  .nav .header-actions {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+  }
+
+  .nav .header-cart {
+    display: none !important;
+  }
+
+  .nav .header-cta {
+    display: flex !important;
+    width: 43px !important;
+    height: 43px !important;
+    min-width: 43px !important;
+    padding: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    font-size: 0 !important;
+  }
+
+  .nav .phone-icon svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .nav .links {
+    order: 3 !important;
+    display: flex !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 23px !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 7px 1px 5px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav .links::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .nav .links a {
+    flex: 0 0 auto !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  .nav .links a::after {
+    bottom: -4px !important;
+  }
+
+  section[id] {
+    scroll-margin-top: 125px;
+  }
+}
+
+/* Компактные отступы для очень узких экранов */
+@media (max-width: 380px) {
+  .nav .links {
+    gap: 18px !important;
+  }
+
+  .nav .links a {
+    font-size: 11px !important;
+  }
+}
+
+
+/* SNACK DISTRICT PRODUCT CARDS V3 */
+
+#products {
+  align-items: stretch;
+}
+
+#products .product {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#products .art {
+  position: relative;
+  min-width: 0;
+  height: 165px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#products .packshot {
+  width: 116px;
+  height: 132px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border-radius: 10px 10px 17px 17px;
+  padding: 12px 9px;
+  transform: rotate(-3deg);
+  box-shadow: 0 13px 27px rgba(0,0,0,.42);
+}
+
+#products .packshot::before {
+  inset: 7px;
+  border-radius: 6px 6px 12px 12px;
+}
+
+#products .packshot small {
+  font-size: 7px;
+  letter-spacing: 1.2px;
+}
+
+#products .packshot strong {
+  font-size: 12px;
+  line-height: 1.15;
+  margin: 9px 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#products .packshot span {
+  font-size: 8px;
+}
+
+#products .body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 15px;
+}
+
+#products .body h3 {
+  line-height: 1.3;
+  min-height: 2.6em;
+}
+
+#products .weight {
+  line-height: 1.4;
+}
+
+#products .bottom {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+#products .add {
+  flex: 0 0 36px;
+}
+
+@media (max-width: 700px) {
+  #products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #products .product {
+    border-radius: 14px;
+  }
+
+  #products .art {
+    height: 132px;
+    padding: 8px;
+  }
+
+  #products .packshot {
+    width: 88px;
+    height: 105px;
+    padding: 9px 6px;
+    border-radius: 8px 8px 13px 13px;
+  }
+
+  #products .packshot::before {
+    inset: 5px;
+  }
+
+  #products .packshot small {
+    font-size: 6px;
+    letter-spacing: .8px;
+  }
+
+  #products .packshot strong {
+    font-size: 10px;
+    margin: 7px 0;
+  }
+
+  #products .packshot span {
+    font-size: 7px;
+  }
+
+  #products .body {
+    padding: 10px;
+  }
+
+  #products .cat {
+    font-size: 8px;
+    letter-spacing: 1px;
+    line-height: 1.3;
+  }
+
+  #products .body h3 {
+    font-size: 13px;
+    line-height: 1.3;
+    min-height: 34px;
+    margin: 6px 0 4px;
+    overflow-wrap: anywhere;
+  }
+
+  #products .weight {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  #products .bottom {
+    padding-top: 11px;
+  }
+
+  #products .add {
+    width: 33px;
+    height: 33px;
+    flex-basis: 33px;
+  }
+
+  #catalog .filters {
+    gap: 7px;
+  }
+
+  #catalog .filter {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  #products {
+    gap: 8px !important;
+  }
+
+  #products .art {
+    height: 120px;
+  }
+
+  #products .packshot {
+    width: 80px;
+    height: 96px;
+  }
+
+  #products .body {
+    padding: 8px;
+  }
+
+  #products .body h3 {
+    font-size: 12px;
+  }
+}
+
+
+/* SNACK DISTRICT HERO RESPONSIVE V4 */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-photo {
+  min-width: 0;
+}
+
+.hero-photo > img {
+  object-position: 70% center;
+}
+
+.benefits-strip {
+  align-items: center;
+}
+
+.benefits-strip .benefit-icon svg {
+  display: block;
+  width: 29px;
+  height: 29px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 851px) {
+  .hero {
+    grid-template-columns: .92fr 1.08fr;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .hero-photo {
+    height: 465px;
+  }
+}
+
+@media (max-width: 850px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 38px 0 34px;
+    gap: 0;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 3;
+    padding: 0;
+  }
+
+  .hero-photo {
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 0 16%;
+    width: auto;
+    height: auto;
+    min-height: 100%;
+    border: 0;
+    border-radius: 5px;
+    box-shadow: none;
+    opacity: .76;
+  }
+
+  .hero-photo > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 67% center;
+  }
+
+  .hero-photo::after {
+    background:
+      linear-gradient(90deg, #101113 0%, rgba(16,17,19,.94) 18%, rgba(16,17,19,.55) 58%, rgba(16,17,19,.12) 100%),
+      linear-gradient(0deg, #101113 0%, transparent 35%, rgba(16,17,19,.15) 100%);
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 9vw, 72px);
+    line-height: .96;
+    letter-spacing: -3px;
+    max-width: 570px;
+  }
+
+  .hero-copy > p {
+    max-width: 490px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .hero .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .benefits-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+    padding: 20px 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .hero {
+    width: calc(100% - 28px);
+    min-height: 490px;
+    padding: 38px 0 28px;
+    align-content: start;
+  }
+
+  .hero-photo {
+    inset: 0 -8px 0 8%;
+    opacity: .72;
+  }
+
+  .hero-photo > img {
+    object-position: 66% center;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    gap: 7px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 11vw, 58px);
+    letter-spacing: -2.8px;
+    margin: 24px 0 18px;
+  }
+
+  .hero-copy > p {
+    max-width: 94%;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #dedede;
+  }
+
+  .hero .actions {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 23px 0 19px;
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+
+  .hero-caption {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  .photo-label {
+    left: 12px;
+    bottom: 14px;
+  }
+
+  .photo-label b {
+    font-size: 17px;
+  }
+
+  .photo-index {
+    right: 12px;
+    bottom: 14px;
+    font-size: 8px;
+  }
+
+  .benefits-strip {
+    width: calc(100% - 28px);
+    gap: 17px 10px;
+    padding: 18px 0;
+  }
+
+  .benefits-strip > div {
+    grid-template-columns: 27px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .benefits-strip .benefit-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .benefits-strip b {
+    font-size: 8px;
+    line-height: 1.4;
+    letter-spacing: .5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero {
+    min-height: 470px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-copy > p {
+    font-size: 11px;
+  }
+}
+
 </style></head>
 <body>
 <div class="top"><div class="wrap">ОПТОВЫЕ ПОСТАВКИ СНЕКОВ · САНКТ-ПЕТЕРБУРГ <span style="float:right">МАГАЗИНЫ · БАРЫ · КАФЕ И БАРЫ</span></div></div>
@@ -1481,7 +2041,7 @@ text-align:center;padding:12px;color:#171717;transform:rotate(-4deg);position:re
   </nav>
   <div class="header-actions">
     <button class="header-cart" id="openCart" aria-label="Открыть заявку">Заявка <span id="count">0</span></button>
-    <a class="btn header-cta" href="#contacts"><span class="phone-icon">☎</span> Связаться с нами</a>
+    <a class="btn header-cta" href="#contacts"><span class="phone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5 8.5 4 11 8.5 8.8 10.7C10 13.2 11 14.2 13.3 15.2l2.2-2.2 4.5 2.5-.5 3.5c-.2 1-1 1.5-2 1.5C9.2 20.5 3.5 14.8 3.5 6.5c0-1 .5-1.8 1.5-2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Связаться с нами</a>
   </div>
 </header>
 <main>
